@@ -40,6 +40,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; }
   body {
     background: var(--bg);
@@ -71,7 +72,6 @@
     padding: 8px 12px; min-height: 36px; border-radius: 8px; cursor: pointer; white-space: nowrap;
   }
   .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .seg [hidden] { display: none; }
   #tabs { margin-bottom: 12px; }
 
   .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 0 4px 10px; }
