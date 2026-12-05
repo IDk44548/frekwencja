@@ -60,6 +60,11 @@
     background: var(--control); font-size: 14px; font-weight: 550; cursor: pointer;
   }
   .btn svg { width: 16px; height: 16px; }
+  .actionsTop { display: flex; gap: 8px; }
+  .btn.icon { padding: 8px 10px; }
+  .btn.icon svg { width: 18px; height: 18px; }
+  .btn.spin svg { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .btn.primary { background: var(--accent); color: #fff; }
   .btn:disabled { opacity: .6; cursor: default; }
   .btn:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -142,10 +147,15 @@
 <main>
   <header>
     <h1>Frekwencja</h1>
+    <div class="actionsTop">
+    <button type="button" class="btn icon" id="refresh" aria-label="Odśwież" title="Odśwież">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg>
+    </button>
     <button type="button" class="btn" id="export" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
       Pobierz PDF
     </button>
+    </div>
   </header>
 
   <div class="controls">
@@ -357,20 +367,29 @@ function showError() {
   $("retry").onclick = () => { showSkeleton(); load(); };
 }
 
-async function load() {
+async function load(fresh) {
   try {
-    const res = await fetch(API, { cache: "no-store" });
+    const res = await fetch(fresh ? API + "?fresh=1" : API, { cache: "no-store" });
     const text = await res.text();
     const data = JSON.parse(text);
     if (!data.ok) throw new Error(data.error);
-    if (text === state.raw) return;
-    state.raw = text;
+    const same = text.replace(/"updated":"[^"]*"/, "");
+    if (same === state.raw) return;
+    state.raw = same;
     state.data = normalize(data);
     render();
   } catch (e) {
     console.error(e);
     if (!state.data) showError();
   }
+}
+
+async function refresh() {
+  const btn = $("refresh");
+  if (btn.classList.contains("spin")) return;
+  btn.classList.add("spin");
+  await load(true);
+  btn.classList.remove("spin");
 }
 
 /* ---------- PDF ---------- */
@@ -568,6 +587,7 @@ $("sort").addEventListener("click", e => {
   render();
 });
 
+$("refresh").addEventListener("click", refresh);
 $("export").addEventListener("click", () => $("exportDialog").showModal());
 $("exportCancel").addEventListener("click", () => $("exportDialog").close());
 $("exportGo").addEventListener("click", exportPdf);
