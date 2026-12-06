@@ -3,7 +3,7 @@
            Frekwencja.mount(element)
    Kolory bierze z --fq-* (jeśli są), inaczej z kolorów kroniki (--green, --paper, ...). */
 window.Frekwencja = (() => {
-  const API = "https://script.google.com/macros/s/USUNIETO/exec";
+  const API = "https://script.google.com/macros/s/AKfycbwOXRa02uQgtUBHbOS53PyoY35du9R74QDKKh159u8rFhBU6L9B2D9GGm276j1p1F9a/exec";
   const PDFMAKE = "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js";
   const PDFFONTS = "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js";
   const GROUPS = {male: "Chłopcy", female: "Dziewczyny", kapela: "Kapela", mlodziez: "Młodzież"};
