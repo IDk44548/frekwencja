@@ -141,7 +141,12 @@ def compute(xlsx):
 def main():
     xlsx = Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else download()
     out = compute(xlsx)
-    Path(__file__).with_name("data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    target = Path(__file__).with_name("data.json")
+    old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    if {**old, "updated": 0} == {**out, "updated": 0}:
+        print("bez zmian")  # plik zostaje nietknięty, więc workflow nic nie zapisze
+        return
+    target.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("OK:", ", ".join(f'{s["season"]}: {len(s["rehearsals"])} prób, {len(s["performances"])} występów, {len(s["people"])} osób' for s in out["seasons"]))
 
 
