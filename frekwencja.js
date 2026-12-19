@@ -225,7 +225,7 @@ window.Frekwencja = (() => {
 
   async function load(fresh) {
     try {
-      const res = await fetch(fresh ? API + "?fresh=1" : API, {cache: "no-store"});
+      const res = await fetch(API + "?t=" + Date.now(), {cache: "no-store"});
       const text = await res.text();
       const data = JSON.parse(text);
       if (!data.ok) throw new Error(data.error);
